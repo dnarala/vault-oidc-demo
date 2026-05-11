@@ -1,0 +1,39 @@
+name: Vault OIDC Demo
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Step 1 - Show OIDC Token Request
+        run: |
+          echo "✅ GitHub is generating OIDC identity token"
+          echo "OIDC endpoint:"
+          echo $ACTIONS_ID_TOKEN_REQUEST_URL
+
+      - name: Step 2 - Simulate Vault Authentication
+        run: |
+          echo ""
+          echo "🔐 Sending OIDC token to Vault..."
+          echo "✅ Vault validates repository identity"
+          echo "✅ Vault issues short-lived token"
+
+      - name: Step 3 - Simulate Secret Retrieval
+        run: |
+          echo ""
+          echo "🔑 Fetching secret from Vault..."
+          echo "DB_PASSWORD=super-secret" >> $GITHUB_ENV
+
+      - name: Step 4 - App using secret
+        run: |
+          echo ""
+          echo "🚀 App started"
+          echo "✅ Secret injected via environment variable"
